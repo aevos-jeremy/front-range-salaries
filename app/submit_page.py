@@ -3,7 +3,7 @@ from datetime import date
 
 import streamlit as st
 
-from common import get_conn, signed_in_email
+from common import get_conn, level_label, signed_in_email
 from salaries.postings import LEVELS, PE_OPTIONS, DuplicatePosting, Posting, add_posting, validate
 
 st.title("Add a posting")
@@ -24,7 +24,8 @@ with st.form("add_posting", clear_on_submit=False):
     a, b, c = st.columns([1, 1, 2])
     month = a.selectbox("Month posted", MONTHS, index=today.month - 1, key="month")
     year = b.selectbox("Year", list(range(today.year, today.year - 4, -1)), key="year")
-    level = c.selectbox("Level", ["Work it out from the title"] + LEVELS, key="level")
+    level = c.selectbox("Level", ["Work it out from the title"] + LEVELS, key="level",
+                        format_func=level_label)
 
     st.markdown("**Pay**")
     a, b, c = st.columns(3)
