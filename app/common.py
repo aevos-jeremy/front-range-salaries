@@ -8,6 +8,20 @@ from salaries.casfm import SEED_FILE, load_seed
 from salaries.db import connect, init_db
 
 
+# Years of experience each level usually means, shown next to the level to help readers.
+# Entry/Mid/Senior follow infer_level's cutoffs; Lead is set by title, and its postings ask 10+.
+# Kept here rather than in salaries/ because Streamlit Cloud reloads app/ files on a push
+# but not the salaries package.
+LEVEL_YEARS = {"Entry": "0 - 3 yrs", "Mid": "3 - 7 yrs", "Senior": "7+ yrs", "Lead": "10+ yrs"}
+
+
+def level_label(level):
+    """'Mid' -> 'Mid (3 - 7 yrs)'. Blank or unknown levels pass through."""
+    if not isinstance(level, str) or level not in LEVEL_YEARS:
+        return level
+    return f"{level} ({LEVEL_YEARS[level]})"
+
+
 def get_settings():
     return load_settings()
 
