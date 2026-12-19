@@ -114,9 +114,9 @@ if not paid.empty:
         m[3].metric(f"${compare:,.0f} is inside", f"{inside} of {len(paid)} ranges",
                     help=f"Below the bottom of {below} ranges.")
 
-# ---- Pay over time (collapsed, so the table comes first) --------------------
+# ---- Pay over time (open by default) ----------------------------------------
 if not paid.empty:
-    with st.expander("Pay over time: yearly summary and chart"):
+    with st.expander("Pay over time: yearly summary and chart", expanded=True):
         by_year = paid.assign(year=paid["posted_month"].dt.year,
                               mid=(paid["annual_min"] + paid["annual_max"]) / 2)
         summary = by_year.groupby("year").agg(
